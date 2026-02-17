@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScienceMaster - 10th Standard CBSE Science Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="screen active">
+        <div class="container">
+            <h1 class="app-title">🔬 ScienceMaster</h1>
+            <p class="subtitle">10th Standard CBSE NCERT Science Quiz</p>
+
+            <div class="subject-selection">
+                <h2>Select Subject</h2>
+                <div class="subject-buttons">
+                    <button class="subject-btn physics" data-subject="Physics">
+                        <span class="emoji">⚡</span>
+                        <span class="subject-name">Physics</span>
+                    </button>
+                    <button class="subject-btn chemistry" data-subject="Chemistry">
+                        <span class="emoji">🧪</span>
+                        <span class="subject-name">Chemistry</span>
+                    </button>
+                    <button class="subject-btn biology" data-subject="Biology">
+                        <span class="emoji">🧬</span>
+                        <span class="subject-name">Biology</span>
+                    </button>
+                    <button class="subject-btn all" data-subject="All">
+                        <span class="emoji">📚</span>
+                        <span class="subject-name">All Subjects</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="difficulty-selection">
+                <h2>Select Difficulty Level</h2>
+                <div class="difficulty-buttons">
+                    <button class="difficulty-btn low" data-difficulty="Low">
+                        <span class="emoji">🟢</span>
+                        <span class="level">Low</span>
+                        <span class="desc">Basic concepts</span>
+                    </button>
+                    <button class="difficulty-btn mid" data-difficulty="Mid">
+                        <span class="emoji">🟡</span>
+                        <span class="level">Mid</span>
+                        <span class="desc">Moderate challenge</span>
+                    </button>
+                    <button class="difficulty-btn tough" data-difficulty="Tough">
+                        <span class="emoji">🔴</span>
+                        <span class="level">Tough</span>
+                        <span class="desc">Advanced problems</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="quiz-settings">
+                <label for="questionCount">Number of Questions:</label>
+                <select id="questionCount">
+                    <option value="5">5 Questions</option>
+                    <option value="10" selected>10 Questions</option>
+                    <option value="15">15 Questions</option>
+                    <option value="20">20 Questions</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary btn-start" id="startBtn" disabled>Start Quiz</button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" class="screen">
+        <div class="container">
+            <div class="quiz-header">
+                <div class="quiz-info">
+                    <span class="subject-badge" id="currentSubject"></span>
+                    <span class="difficulty-badge" id="currentDifficulty"></span>
+                    <span class="question-counter" id="questionCounter">Question 1 of 10</span>
+                </div>
+                <div class="timer" id="timer">Time: 00:00</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="topic-badge" id="topicBadge"></div>
+                <h2 class="question-text" id="questionText"></h2>
+
+                <div class="options-container" id="optionsContainer">
+                    <!-- Options will be dynamically inserted -->
+                </div>
+
+                <button class="btn btn-primary" id="nextBtn" disabled>Next Question</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" class="screen">
+        <div class="container">
+            <h1 class="results-title">Quiz Complete! 🎉</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="scorePercentage">0%</div>
+                    <div class="stat-label">Score</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value correct" id="correctCount">0</div>
+                    <div class="stat-label">Correct</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value wrong" id="wrongCount">0</div>
+                    <div class="stat-label">Wrong</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="timeTaken">00:00</div>
+                    <div class="stat-label">Time Taken</div>
+                </div>
+            </div>
+
+            <div class="performance-message" id="performanceMessage"></div>
+
+            <div class="subject-breakdown" id="subjectBreakdown"></div>
+
+            <div class="review-section" id="reviewSection">
+                <h3>Question Review</h3>
+                <div id="reviewList"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="restartBtn">Take Another Quiz</button>
+                <button class="btn btn-secondary" id="homeBtn">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
